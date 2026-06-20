@@ -10,6 +10,7 @@ try {
         CREATE TABLE IF NOT EXISTS " . TABLA_JUGADORES . " (
             id INT AUTO_INCREMENT PRIMARY KEY,
             nombre VARCHAR(100) NOT NULL,
+            numeros_marcados TEXT DEFAULT '[]',
             activo TINYINT(1) DEFAULT 1,
             fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
@@ -20,11 +21,11 @@ try {
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS " . TABLA_CARTONES . " (
             id INT AUTO_INCREMENT PRIMARY KEY,
-            numero_carton VARCHAR(20) NOT NULL UNIQUE,
+            numero_carton VARCHAR(20) DEFAULT NULL,
             jugador_id INT DEFAULT NULL,
-            datos_json TEXT NOT NULL,
-            tipo ENUM('manual','automatico') DEFAULT 'manual',
-            estado ENUM('disponible','activo','ganador_linea','ganador_bingo') DEFAULT 'disponible',
+            numeros_carton TEXT NOT NULL,
+            tipo ENUM('manual','automatico') DEFAULT 'automatico',
+            estado ENUM('disponible','activo','ganador_linea','ganador_bingo') DEFAULT 'activo',
             fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
             fecha_asignacion DATETIME NULL,
             INDEX idx_numero_carton (numero_carton),
@@ -54,7 +55,8 @@ try {
     echo "<h2 style='color:#4caf50;'>✅ ¡Instalación completada!</h2>";
     echo "<p style='background:#f44336;padding:15px;border-radius:8px;'>";
     echo "⚠️ <strong>IMPORTANTE:</strong> Borra este archivo (instalar.php) después de instalar por seguridad.</p>";
-    echo "<p><a href='jugadores.php' style='color:#ffeb3b;font-size:18px;'>→ Ir al juego</a></p>";
+    echo "<p><a href='admin.php' style='color:#ffeb3b;font-size:18px;'>→ Ir al Panel de Administración</a></p>";
+    echo "<p><a href='movil.php' style='color:#ffeb3b;font-size:18px;display:block;margin-top:10px;'>→ Ir a Vista Móvil (Jugadores)</a></p>";
     
 } catch (PDOException $e) {
     echo "<h2 style='color:#f44336;'>❌ Error: " . $e->getMessage() . "</h2>";
